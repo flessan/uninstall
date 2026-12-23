@@ -68,15 +68,15 @@ Use an Avalonia desktop shell and separate platform backends behind a small, sta
 
 ```text
 src/
-  Uninstaller.App/                 # Avalonia UI; shared across desktop OSes
-  Uninstaller.Domain/              # platform-neutral models and use cases
-  Uninstaller.Platform.Windows/    # existing Windows logic, isolated behind interfaces
-  Uninstaller.Platform.Linux/      # distro/package-manager adapters
-  Uninstaller.Platform.MacOS/      # app bundles, package receipts and launch items
-  Uninstaller.Infrastructure/      # settings, logs, cache, backup/quarantine
+  Uninstall.App/                 # Avalonia UI; shared across desktop OSes
+  Uninstall.Domain/              # platform-neutral models and use cases
+  Uninstall.Platform.Windows/    # existing Windows logic, isolated behind interfaces
+  Uninstall.Platform.Linux/      # distro/package-manager adapters
+  Uninstall.Platform.MacOS/      # app bundles, package receipts and launch items
+  Uninstall.Infrastructure/      # settings, logs, cache, backup/quarantine
 tests/
-  Uninstaller.UnitTests/
-  Uninstaller.PlatformTests/
+  Uninstall.UnitTests/
+  Uninstall.PlatformTests/
 ```
 
 The boundary should describe operations, not expose OS implementation details. For example: list installed applications, inspect an application, uninstall it, find related leftovers, preview a cleanup, back up/quarantine selected items, restore and verify.
@@ -135,7 +135,7 @@ Do not blindly delete all files that share an application name. System locations
 
 ## Rebrand checklist
 
-The intended public identity is **Uninstaller** under `flessan/uninstaller`. Before calling the project cross-platform, update:
+The intended product identity is **uninstall** and the repository remains `flessan/uninstall`. Before calling the project cross-platform, update:
 
 - Repository name and About description.
 - Solution, project, namespace, assembly and product names.
@@ -150,7 +150,7 @@ Preserve the MIT license and its existing copyright line. Do not imply the origi
 
 ## Suggested implementation order
 
-1. **Rebrand and stabilize names.** Rename the GitHub repository to `flessan/uninstaller` through Repository Settings, update internal product identity and preserve a migration path for existing Windows data.
+1. **Rebrand and stabilize names.** Keep the GitHub repository as `flessan/uninstall`, update internal product identity to `uninstall`, and preserve a migration path for existing Windows data.
 2. **Extract contracts.** Define platform-neutral application, uninstall result, leftover candidate, risk, preview, backup and verification models. Add tests for the contracts.
 3. **Isolate Windows.** Move the current Windows implementation behind the new backend interface without changing its behavior. Keep the existing Windows test suite green.
 4. **Build the shared Avalonia shell.** Port the main navigation and core uninstall workflow; expose platform capabilities rather than displaying unsupported Windows-only pages everywhere.
